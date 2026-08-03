@@ -698,6 +698,62 @@
 
     </main>
 
+    <!-- Chatbot / Assistente Virtual com IA Integrado (Flutuante no Canto Inferior Direito) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Botão para abrir o chat -->
+        <button onclick="toggleAiChat()" id="aiChatToggleBtn" class="w-14 h-14 rounded-full bg-gradient-to-tr from-accentBlue via-accentPurple to-accentPink text-white shadow-neon-purple flex items-center justify-center text-2xl hover:scale-105 transition-transform cursor-pointer relative">
+            <i class="fa-solid fa-robot"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-darkBg animate-pulse"></span>
+        </button>
+
+        <!-- Janela do Chat -->
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-cardBg border-2 border-accentBlue/60 rounded-3xl shadow-neon-blue flex flex-col overflow-hidden transition-all duration-300">
+            <!-- Cabeçalho do Chat -->
+            <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-blue-900 p-4 border-b border-cardBorder flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Assistente Siqueira IA</h4>
+                        <span class="text-xs text-emerald-400 flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> Online agora</span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo das Mensagens -->
+            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-200 flex flex-col">
+                <div class="flex items-start space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%]">
+                        Olá! Sou o assistente virtual do <strong>Siqueira IPTV</strong>. Como posso te ajudar hoje? (Dúvidas sobre planos, aparelhos compatíveis, testes grátis, etc.)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugestões Rápidas de Perguntas -->
+            <div class="px-3 py-2 bg-slate-900/60 border-t border-cardBorder flex flex-wrap gap-1.5 text-xs">
+                <button onclick="sendQuickPrompt('Quais são os planos e valores?')" class="bg-slate-800 hover:bg-slate-700 text-accentBlue px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💰 Planos</button>
+                <button onclick="sendQuickPrompt('Funciona em quais TVs e aparelhos?')" class="bg-slate-800 hover:bg-slate-700 text-accentPurple px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">📺 Dispositivos</button>
+                <button onclick="sendQuickPrompt('Como faço para pedir um teste grátis?')" class="bg-slate-800 hover:bg-slate-700 text-accentGold px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">⚡ Teste Grátis</button>
+                <button onclick="sendQuickPrompt('Como ser um revendedor?')" class="bg-slate-800 hover:bg-slate-700 text-accentPink px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💼 Revenda</button>
+            </div>
+
+            <!-- Input de Envio -->
+            <div class="p-3 bg-slate-900 border-t border-cardBorder flex items-center space-x-2">
+                <input type="text" id="aiChatInput" onkeypress="handleAiKeyPress(event)" placeholder="Digite sua dúvida aqui..." class="flex-grow bg-slate-800 border border-slate-700 text-white px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:border-accentBlue">
+                <button onclick="sendAiMessage()" class="bg-accentBlue text-slate-950 font-bold px-4 py-2.5 rounded-xl hover:bg-accentBlue/90 transition-all cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Rodapé -->
     <footer class="bg-cardBg border-t border-cardBorder mt-16 text-slate-400 text-sm">
         <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -742,7 +798,7 @@
         </div>
     </footer>
 
-    <!-- Scripts de Interatividade e Áudio -->
+    <!-- Scripts de Interatividade e IA -->
     <script>
         // Efeito Sonoro de Clique (Web Audio API)
         let audioCtx = null;
@@ -875,6 +931,136 @@
             const icon = button.querySelector('i');
             ans.classList.toggle('hidden');
             icon.classList.toggle('rotate-180');
+        }
+
+        // --- SISTEMA DO CHATBOT DE IA INTELIGENTE ---
+        function toggleAiChat() {
+            playSound();
+            const win = document.getElementById('aiChatWindow');
+            win.classList.toggle('hidden');
+            if(!win.classList.contains('hidden')) {
+                document.getElementById('aiChatInput').focus();
+            }
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('aiChatInput').value = promptText;
+            sendAiMessage();
+        }
+
+        function handleAiKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendAiMessage();
+            }
+        }
+
+        function sendAiMessage() {
+            const input = document.getElementById('aiChatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            playSound();
+            appendUserMessage(message);
+            input.value = '';
+
+            // Mostrar indicador de "Digitando..."
+            showTypingIndicator();
+
+            // Processar resposta inteligente baseada nas regras de negócio do Siqueira IPTV
+            setTimeout(() => {
+                removeTypingIndicator();
+                const aiResponse = generateSmartAiResponse(message);
+                appendAiMessage(aiResponse);
+            }, 900);
+        }
+
+        function appendUserMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start justify-end space-x-2';
+            msgDiv.innerHTML = `
+                <div class="bg-accentBlue text-slate-950 font-medium p-3 rounded-2xl rounded-tr-none max-w-[85%]">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendAiMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start space-x-2';
+            msgDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%] space-y-2">
+                    <p>${text}</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Falei%20com%20a%20IA%20no%20site%20e%20gostaria%20de%20atendimento." target="_blank" class="inline-flex items-center text-xs text-emerald-400 font-bold hover:underline mt-1">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Falar com atendente humano
+                    </a>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('aiChatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'flex items-start space-x-2';
+            typingDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 text-slate-400 italic text-xs animate-pulse">
+                    Siqueira IA está digitando...
+                </div>
+            `;
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const ind = document.getElementById('typingIndicator');
+            if (ind) ind.remove();
+        }
+
+        function generateSmartAiResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('plano') || q.includes('valor') || q.includes('preço') || q.includes('mensalidade') || q.includes('custa') || q.includes('pagar')) {
+                return `Trabalhamos com excelentes opções:<br>
+                • <strong>1 Mês:</strong> R$ 30,00<br>
+                • <strong>Planos Trimestrais/Semestrais</strong> com descontos especiais<br>
+                • <strong>Super Plano VIP 8 Meses:</strong> Apenas R$ 200,00 (O mais vendido e econômico!).`;
+            } 
+            else if (q.includes('tv') || q.includes('aparelho') || q.includes('celular') || q.includes('funciona') || q.includes('iphone') || q.includes('android') || q.includes('samsung') || q.includes('lg')) {
+                return `Sim! O Siqueira IPTV é compatível com praticamente todos os dispositivos:<br>
+                📺 <strong>Smart TVs:</strong> Samsung, LG, TCL, Roku<br>
+                📱 <strong>Celulares/Tablets:</strong> Android e iOS (iPhone/iPad)<br>
+                📦 <strong>TV Box & Fire Stick Amazon</strong><br>
+                💻 <strong>Computadores e Notebooks</strong> sem precisar de antena ou cabos!`;
+            }
+            else if (q.includes('teste') || q.includes('grátis') || q.includes('experimentar')) {
+                return `Oferecemos teste gratuito! Clique no botão do WhatsApp no topo ou na aba de Suporte para solicitar o seu acesso imediato e testar na sua casa.`;
+            }
+            else if (q.includes('instalar') || q.includes('configurar') || q.includes('como usar')) {
+                return `A instalação é super rápida em 3 passos:<br>1. Fale conosco no WhatsApp.<br>2. Baixe o app indicado para sua TV ou celular.<br>3. Insira seu usuário e senha e comece a curtir!`;
+            }
+            else if (q.includes('revendedor') || q.includes('revenda') || q.includes('painel') || q.includes('parceria')) {
+                return `Seja um Revendedor Oficial! Oferecemos painel exclusivo para você gerenciar clientes, criar testes ilimitados e ter alta lucratividade com suporte dedicado.`;
+            }
+            else {
+                return `Entendi sua dúvida sobre o Siqueira IPTV! Para garantir um atendimento personalizado e imediato com liberação de acessos ou testes, nossa equipe via WhatsApp está pronta para te ajudar.`;
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
         }
     </script>
 </body>
