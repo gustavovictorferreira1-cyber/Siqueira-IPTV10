@@ -1065,3 +1065,2137 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siqueira IPTV | Entretenimento Premium</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#05070f',
+                        cardBg: '#0f172a',
+                        cardBorder: '#1e293b',
+                        accentBlue: '#00f2fe',
+                        accentGold: '#fbbf24',
+                        accentPurple: '#a855f7',
+                        accentPink: '#ec4899'
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 30px rgba(0, 242, 254, 0.4)',
+                        'neon-gold': '0 0 30px rgba(251, 191, 36, 0.4)',
+                        'neon-purple': '0 0 30px rgba(168, 85, 247, 0.4)',
+                        'neon-pink': '0 0 30px rgba(236, 72, 153, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070f;
+            color: #f8fafc;
+        }
+        @keyframes shineGlow {
+            0%, 100% { opacity: 0.7; text-shadow: 0 0 15px rgba(0, 242, 254, 0.6), 0 0 30px rgba(168, 85, 247, 0.4), 0 0 45px rgba(236, 72, 153, 0.3); }
+            50% { opacity: 1; text-shadow: 0 0 30px rgba(0, 242, 254, 1), 0 0 50px rgba(251, 191, 36, 0.8), 0 0 70px rgba(168, 85, 247, 0.7); }
+        }
+        .animate-shine {
+            animation: shineGlow 3.5s infinite ease-in-out;
+        }
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+        .animate-float {
+            animation: floatPulse 4.5s infinite ease-in-out;
+        }
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(0, 242, 254, 0.4); }
+            50% { border-color: rgba(168, 85, 247, 0.8); }
+        }
+        .animate-border {
+            animation: borderPulse 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-darkBg text-slate-100 selection:bg-accentPurple selection:text-white">
+
+    <!-- Player de Música Flutuante no Topo (Current Joys - Symphonia IX Vibe) -->
+    <div class="bg-gradient-to-r from-purple-900/60 via-slate-900 to-blue-900/60 border-b border-cardBorder py-2 px-4 text-xs text-slate-300 flex items-center justify-between z-50">
+        <div class="flex items-center space-x-2 truncate">
+            <span class="inline-block w-2 h-2 rounded-full bg-accentPink animate-ping"></span>
+            <span class="font-semibold text-accentPink">Trilha Sonora:</span>
+            <span class="truncate text-slate-200">Current Joys - Symphonia IX</span>
+        </div>
+        <div class="flex items-center space-x-3 shrink-0">
+            <button onclick="toggleMusic()" id="playMusicBtn" class="bg-accentPink/20 hover:bg-accentPink/40 text-accentPink border border-accentPink/50 px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 cursor-pointer">
+                <i id="musicPlayIcon" class="fa-solid fa-play"></i>
+                <span id="musicStateText">Tocar Música</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela Inicial / Splash -->
+    <div id="splashScreen" class="fixed inset-0 z-50 bg-[#05070f] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
+        <div class="text-center max-w-lg w-full bg-cardBg border-2 border-accentBlue/50 p-8 rounded-3xl shadow-neon-blue relative overflow-hidden animate-border">
+            <div class="absolute -top-32 -right-32 w-56 h-56 bg-accentBlue/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-32 -left-32 w-56 h-56 bg-accentPink/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="mb-6 inline-flex p-6 rounded-3xl bg-gradient-to-tr from-accentPurple via-accentBlue to-accentGold shadow-neon-purple animate-float">
+                <i class="fa-solid fa-tv text-5xl text-white"></i>
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-wider mb-3 bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent animate-shine">
+                SIQUEIRA IPTV
+            </h1>
+            <p class="text-slate-300 text-sm md:text-base mb-6">O melhor entretenimento em Ultra HD com servidores de altíssima velocidade e estabilidade garantida.</p>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-8 text-sm font-semibold text-slate-200">
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-brands fa-android text-green-400 mr-1"></i> Android</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-brands fa-apple text-slate-200 mr-1"></i> iOS / iPhone</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-solid fa-tv text-accentBlue mr-1"></i> Smart TV</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-solid fa-laptop text-accentGold mr-1"></i> PC</span>
+            </div>
+
+            <button onclick="playSound(); enterApp()" class="w-full py-4 px-8 rounded-xl font-extrabold text-base bg-gradient-to-r from-accentBlue via-accentPurple to-accentPink text-white hover:opacity-90 shadow-neon-purple transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                ACESSAR PLATAFORMA VIP <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Principal / Navbar -->
+    <header class="sticky top-0 z-40 bg-cardBg/95 backdrop-blur-md border-b border-cardBorder shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="playSound(); switchTab('inicio')">
+                <div class="p-2.5 rounded-xl bg-gradient-to-tr from-accentBlue via-accentPurple to-accentPink shadow-neon-blue">
+                    <i class="fa-solid fa-tv text-lg text-white"></i>
+                </div>
+                <span class="font-extrabold text-xl md:text-2xl tracking-wide bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent animate-shine">
+                    SIQUEIRA IPTV
+                </span>
+            </div>
+            <!-- Menu Desktop -->
+            <nav class="hidden xl:flex items-center space-x-4 text-sm font-semibold">
+                <button onclick="playSound(); switchTab('inicio')" class="nav-btn transition-all hover:text-accentBlue text-accentBlue font-bold cursor-pointer" data-target="inicio">Início</button>
+                <button onclick="playSound(); switchTab('oqueres')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="oqueres">O que é IPTV?</button>
+                <button onclick="playSound(); switchTab('planos')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="planos">Planos & Preços</button>
+                <button onclick="playSound(); switchTab('instalar')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="instalar">Como Instalar</button>
+                <button onclick="playSound(); switchTab('promocoes')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="promocoes">Promoções</button>
+                <button onclick="playSound(); switchTab('parcerias')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="parcerias">Parcerias & Revenda</button>
+                <button onclick="playSound(); switchTab('depoimentos')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="depoimentos">Avaliações Reais</button>
+                <button onclick="playSound(); switchTab('faq')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="faq">FAQ</button>
+                <button onclick="playSound(); switchTab('suporte')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="suporte">Contato</button>
+            </nav>
+            <!-- Ações Topo -->
+            <div class="flex items-center space-x-3">
+                <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20solicitar%20um%20teste%20gratuito%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="bg-gradient-to-r from-emerald-600 to-green-500 hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 shadow-lg transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden sm:inline">Teste Grátis</span>
+                </a>
+                <button onclick="playSound(); toggleMobileMenu()" class="xl:hidden text-slate-300 hover:text-white focus:outline-none p-2 cursor-pointer">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-cardBg border-t border-cardBorder px-4 pt-3 pb-5 space-y-2">
+            <button onclick="playSound(); switchTab('inicio'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Início</button>
+            <button onclick="playSound(); switchTab('oqueres'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">O que é IPTV?</button>
+            <button onclick="playSound(); switchTab('planos'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Planos & Preços</button>
+            <button onclick="playSound(); switchTab('instalar'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Como Instalar</button>
+            <button onclick="playSound(); switchTab('promocoes'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Promoções</button>
+            <button onclick="playSound(); switchTab('parcerias'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Parcerias & Revenda</button>
+            <button onclick="playSound(); switchTab('depoimentos'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Avaliações Reais</button>
+            <button onclick="playSound(); switchTab('faq'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Perguntas Frequentes</button>
+            <button onclick="playSound(); switchTab('suporte'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Suporte WhatsApp</button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full space-y-12">
+
+        <!-- ABA: INÍCIO -->
+        <section id="tab-inicio" class="tab-content space-y-12">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cardBg via-[#0b1222] to-[#18112c] border-2 border-accentBlue/30 p-8 md:p-14 shadow-neon-blue flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-accentBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-accentPurple/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-xl space-y-6 z-10 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-accentPurple/20 border border-accentPurple/50 text-accentBlue text-xs font-bold tracking-wider uppercase">
+                        <span class="w-2.5 h-2.5 rounded-full bg-accentBlue animate-ping"></span> Servidores Dedicados • Zero Travamentos
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                        Transforme sua TV em um <span class="bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Cinema Completo</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg">
+                        Milhares de canais ao vivo, filmes de bilheteria e séries atualizadas instantaneamente. Compatível com Smart TV, celular, computador e TV Box sem antena e sem fios!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2 justify-center md:justify-start">
+                        <button onclick="playSound(); switchTab('planos')" class="bg-gradient-to-r from-accentBlue via-accentPurple to-accentPink hover:opacity-90 text-white font-extrabold py-4 px-8 rounded-xl shadow-neon-purple transition-all transform hover:-translate-y-1 cursor-pointer">
+                            Ver Planos & Valores
+                        </button>
+                        <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20solicitar%20um%20teste%20gratuito%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="bg-transparent border-2 border-accentGold hover:bg-accentGold/10 text-accentGold font-bold py-4 px-8 rounded-xl transition-all flex items-center justify-center space-x-2 shadow-neon-gold">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Pedir Teste Grátis</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="z-10">
+                    <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center rounded-3xl bg-gradient-to-tr from-cardBg to-[#05070f] border-2 border-accentPurple/50 shadow-neon-purple animate-float">
+                        <div class="text-center space-y-4 p-6">
+                            <i class="fa-solid fa-satellite-dish text-7xl text-accentBlue animate-shine"></i>
+                            <div class="text-sm font-extrabold tracking-widest bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">SIQUEIRA IPTV VIP</div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/40">● 100% Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vantagens Chamativas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentBlue/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentBlue text-3xl"><i class="fa-solid fa-bolt-lightning"></i></div>
+                    <h3 class="font-bold text-lg">Ultra Estabilidade</h3>
+                    <p class="text-xs text-slate-400">Tecnologia anti-buffer para você assistir seus jogos e filmes sem interrupções irritantes.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentGold/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentGold text-3xl"><i class="fa-solid fa-clapperboard"></i></div>
+                    <h3 class="font-bold text-lg">Lançamentos Semanais</h3>
+                    <p class="text-xs text-slate-400">Filmes que acabaram de sair do cinema e novas temporadas de séries adicionadas toda semana.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentPurple/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentPurple text-3xl"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="font-bold text-lg">Suporte Humanizado</h3>
+                    <p class="text-xs text-slate-400">Atendimento rápido pelo WhatsApp para auxiliar em qualquer dúvida de configuração.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-emerald-500/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-emerald-400 text-3xl"><i class="fa-solid fa-wallet"></i></div>
+                    <h3 class="font-bold text-lg">Preço Justo</h3>
+                    <p class="text-xs text-slate-400">Economize até 80% em comparação com operadoras de TV a cabo tradicionais.</p>
+                </div>
+            </div>
+
+            <!-- Aparelhos Compatíveis -->
+            <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder text-center space-y-6 shadow-xl">
+                <h3 class="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Compatível com todos os seus dispositivos</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-brands fa-android text-4xl text-green-500"></i>
+                        <span class="text-xs font-bold">Android TV / Box</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-brands fa-apple text-4xl text-slate-100"></i>
+                        <span class="text-xs font-bold">iPhone / iPad (iOS)</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-laptop text-4xl text-accentBlue"></i>
+                        <span class="text-xs font-bold">PC / Notebook</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-tv text-4xl text-accentPurple"></i>
+                        <span class="text-xs font-bold">Smart TV (Samsung/LG)</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-fire text-4xl text-orange-500"></i>
+                        <span class="text-xs font-bold">Fire Stick Amazon</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-cardBg border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-tablet-screen-button text-4xl text-pink-400"></i>
+                        <span class="text-xs font-bold">Tablets & Outros</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: O QUE É IPTV -->
+        <section id="tab-oqueres" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">O que é IPTV e por que vale a pena?</h2>
+                <p class="text-slate-400">Conheça a tecnologia de transmissão moderna que substitui antenas e cabos caros.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-wifi"></i></div>
+                    <h3 class="text-2xl font-bold">Tecnologia via Internet</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        IPTV (<em>Internet Protocol Television</em>) é a evolução da televisão. Em vez de utilizar antenas parabólicas ou cabos físicos limitados, todo o conteúdo de TV ao vivo, filmes e séries chega até o seu aparelho através da sua conexão de internet Wi-Fi ou cabo.
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Você tem liberdade absoluta: assista na TV da sala, continue no celular no intervalo do trabalho ou no tablet quando estiver viajando.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentPurple/20 text-accentPurple flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="text-2xl font-bold">Grade Completa de Conteúdo</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> + Milhares de canais abertos e fechados em HD e FHD</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Futebol nacional, internacional e campeonatos ao vivo</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Canais infantis, desenhos e educativos para os pequenos</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Videoteca On Demand com filmes e séries atualizados</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Guia eletrônico de programação (EPG)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PLANOS & PREÇOS -->
+        <section id="tab-planos" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">Nossos Planos & Preços</h2>
+                <p class="text-slate-400">Escolha a opção que melhor se adapta à sua necessidade com acesso total liberado.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                <!-- Plano 1 Mês -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentBlue shadow-xl">
+                    <div>
+                        <div class="text-accentBlue font-bold text-sm tracking-wider uppercase mb-2">Mensal</div>
+                        <h3 class="text-2xl font-bold mb-4">1 Mês</h3>
+                        <div class="text-4xl font-extrabold mb-6">R$ 30,00 <span class="text-sm font-normal text-slate-400">/mês</span></div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Acesso em PC, Celular e TV</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Filmes e séries atualizados</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Qualidade HD, FHD e 4K</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Suporte via WhatsApp</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('1 Mês', 'R$ 30,00')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentBlue text-slate-950 hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 2 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentPurple shadow-xl">
+                    <div>
+                        <div class="text-accentPurple font-bold text-sm tracking-wider uppercase mb-2">Econômico</div>
+                        <h3 class="text-2xl font-bold mb-4">2 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Compatível com todos aparelhos</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Desconto especial no período</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Até 2 telas simultâneas</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('2 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentPurple text-white hover:bg-accentPurple/90 transition-all shadow-neon-purple cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 3 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentBlue shadow-xl">
+                    <div>
+                        <div class="text-accentBlue font-bold text-sm tracking-wider uppercase mb-2">Trimestral</div>
+                        <h3 class="text-2xl font-bold mb-4">3 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Economia garantida</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Estabilidade premium</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Suporte prioritário</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('3 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentBlue text-slate-950 hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 5 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentPurple shadow-xl">
+                    <div>
+                        <div class="text-accentPurple font-bold text-sm tracking-wider uppercase mb-2">Semestral</div>
+                        <h3 class="text-2xl font-bold mb-4">5 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Ótimo custo-benefício</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Renovação facilitada</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Acesso ilimitado</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('5 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentPurple text-white hover:bg-accentPurple/90 transition-all shadow-neon-purple cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 8 Meses (Super Destaque Dourado) -->
+                <div class="rounded-3xl bg-gradient-to-b from-cardBg via-[#1a1608] to-[#261f0a] border-2 border-accentGold p-8 flex flex-col justify-between relative shadow-neon-gold lg:col-span-2">
+                    <div class="absolute -top-4 right-6 bg-accentGold text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-md uppercase tracking-wider animate-pulse">
+                        ⭐ Mais Vendido & Super Econômico
+                    </div>
+                    <div>
+                        <div class="text-accentGold font-bold text-sm tracking-wider uppercase mb-2">Anual / Estendido VIP</div>
+                        <h3 class="text-2xl font-bold mb-4">8 Meses</h3>
+                        <div class="text-4xl md:text-5xl font-extrabold text-accentGold mb-6">R$ 200,00 <span class="text-sm font-normal text-slate-300">/total</span></div>
+                        <p class="text-sm text-slate-300 mb-6">O melhor investimento para quem quer curtir em qualquer dispositivo sem se preocupar com renovações mensais e com o menor custo por mês!</p>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Máxima economia de tempo e dinheiro</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Acesso VIP em todos os aparelhos da casa</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Suporte prioritário 24/7 via WhatsApp</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('8 Meses', 'R$ 200,00')" class="w-full py-4 px-4 rounded-xl font-extrabold bg-gradient-to-r from-accentGold via-amber-400 to-yellow-500 text-slate-950 hover:opacity-90 transition-all shadow-neon-gold cursor-pointer">
+                        QUERO O PLANO VIP DE 8 MESES
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: COMO INSTALAR -->
+        <section id="tab-instalar" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">Como Instalar no seu Aparelho</h2>
+                <p class="text-slate-400">Processo super simples e rápido em apenas 3 passos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-2xl font-extrabold">1</div>
+                    <h3 class="text-xl font-bold">Escolha e Fale Conosco</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Clique em qualquer botão de WhatsApp e solicite seus dados de acesso ou seu teste gratuito imediato.
+                    </p>
+                </div>
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentPurple/20 text-accentPurple flex items-center justify-center text-2xl font-extrabold">2</div>
+                    <h3 class="text-xl font-bold">Instale o Aplicativo</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Nossa equipe enviará o link do melhor app compatível com sua Smart TV (Samsung, LG, Roku), Android ou iPhone.
+                    </p>
+                </div>
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentGold/20 text-accentGold flex items-center justify-center text-2xl font-extrabold">3</div>
+                    <h3 class="text-xl font-bold">Pronto para Curtir</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Basta colocar seu usuário e senha recebidos e aproveitar milhares de canais e filmes em alta definição.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center pt-4">
+                <a href="https://wa.me/5547999582873?text=Olá!%20Preciso%20de%20ajuda%20para%20instalar%20o%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all text-base">
+                    <i class="fa-brands fa-whatsapp text-xl mr-2"></i> Chamar Suporte de Instalação no WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: PROMOÇÕES -->
+        <section id="tab-promocoes" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentGold to-pink-500 bg-clip-text text-transparent">Promoções & Programa de Indicações</h2>
+                <p class="text-slate-400">Descubra como economizar ainda mais ou ganhar mensalidades grátis.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Promo 1 -->
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-cardBg to-indigo-950 border border-accentBlue space-y-6 shadow-neon-blue">
+                    <div class="inline-block p-4 rounded-2xl bg-accentBlue/20 text-accentBlue text-3xl"><i class="fa-solid fa-gift"></i></div>
+                    <h3 class="text-2xl font-bold">Super Pacote Promocional 8 Meses</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Aproveite nosso plano de longo prazo por apenas <strong class="text-accentGold">R$ 200,00</strong>. Garantia de preço fixo e entretenimento ilimitado sem surpresas no fim do mês.
+                    </p>
+                    <button onclick="playSound(); assinarPlano('8 Meses', 'R$ 200,00')" class="bg-accentBlue text-slate-950 font-bold py-3 px-6 rounded-xl hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        Garantir Promoção
+                    </button>
+                </div>
+
+                <!-- Promo 2 / Indicações -->
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-cardBg to-purple-950 border border-accentPurple space-y-6 shadow-neon-purple">
+                    <div class="inline-block p-4 rounded-2xl bg-accentPurple/20 text-accentPurple text-3xl"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3 class="text-2xl font-bold">Indique Amigos & Ganhe Descontos</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Indique amigos para o Siqueira IPTV: a cada amigo que assinar um plano, você ganha descontos especiais na sua renovação ou até meses totalmente gratuitos!
+                    </p>
+                    <button onclick="playSound(); indicarAmigo()" class="bg-accentPurple text-white font-bold py-3 px-6 rounded-xl hover:opacity-90 transition-all shadow-neon-purple cursor-pointer">
+                        Quero Indicar Amigos (WhatsApp)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PARCERIAS & REVENDA -->
+        <section id="tab-parcerias" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Parcerias & Revenda de Painel IPTV</h2>
+                <p class="text-slate-400">Quer ter seu próprio negócio e revender IPTV com lucro garantido? Nós te ajudamos!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-8 md:p-12 rounded-3xl bg-cardBg border-2 border-accentPink/50 space-y-8 shadow-neon-pink">
+                <div class="text-center space-y-3">
+                    <div class="inline-block p-4 rounded-full bg-accentPink/20 text-accentPink text-4xl mb-2 animate-float">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold">Seja um Revendedor Oficial Siqueira IPTV</h3>
+                    <p class="text-slate-300 text-sm max-w-xl mx-auto">Tenha seu próprio painel de controle, crie testes ilimitados, ative clientes e lucre alto trabalhando com o melhor servidor do mercado.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentBlue text-2xl font-bold"><i class="fa-solid fa-chart-line"></i></div>
+                        <h4 class="font-bold text-base">Baixo Investimento</h4>
+                        <p class="text-xs text-slate-400">Comece com créditos acessíveis e tenha retorno rápido.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentPurple text-2xl font-bold"><i class="fa-solid fa-sliders"></i></div>
+                        <h4 class="font-bold text-base">Painel Exclusivo</h4>
+                        <p class="text-xs text-slate-400">Painel completo e intuitivo para gerenciar seus clientes 24h.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentGold text-2xl font-bold"><i class="fa-solid fa-headset"></i></div>
+                        <h4 class="font-bold text-base">Suporte ao Revendedor</h4>
+                        <p class="text-xs text-slate-400">Auxiliamos você em todas as etapas para alavancar suas vendas.</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20como%20ser%20revendedor%20ou%20parceiro%20do%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="inline-block bg-gradient-to-r from-accentPink to-accentPurple text-white font-extrabold py-4 px-10 rounded-xl hover:opacity-90 transition-all shadow-neon-pink text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> QUERO SER UM REVENDEDOR OFICIAL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: AVALIAÇÕES REAIS (DEPOIMENTOS) -->
+        <section id="tab-depoimentos" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentPurple bg-clip-text text-transparent">O que Nossos Clientes Dizem</h2>
+                <p class="text-slate-400">Depoimentos 100% reais de pessoas que utilizam e aprovam o Siqueira IPTV diariamente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Melhor IPTV que já assinei até hoje! Roda liso na minha Smart TV e no celular sem travar nos jogos de futebol. O atendimento no WhatsApp é super rápido."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Carlos Eduardo M.</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Super fácil de configurar no meu iPhone e na TV da sala. A lista de filmes e séries é atualizada toda semana, minha família inteira adorou!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Juliana Siqueira</span>
+                        <span>Curitiba, PR</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Contratei o plano de 8 meses e valeu cada centavo. Suporte responde em minutos quando a gente tem dúvida na instalação. Recomendo de olhos fechados!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Marcos Vinicius R.</span>
+                        <span>Florianópolis, SC</span>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Qualidade de imagem impressionante em 4K. Testei antes de pagar e fiquei impressionado com a estabilidade nos canais de esporte."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Roberto Almeida</span>
+                        <span>Belo Horizonte, MG</span>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Preço justo e sem pegadinhas. Uso no meu celular Android e na TV Box sem nenhum travamento. Parabéns pelo serviço!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Fernanda Lima</span>
+                        <span>Porto Alegre, RS</span>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Sou revendedor parceiro há 4 meses e o painel é excelente, além do suporte estar sempre pronto para ajudar. Recomendo muito para quem quer lucrar."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Lucas Gabriel N.</span>
+                        <span>Joinville, SC</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PERGUNTAS FREQUENTES (FAQ) -->
+        <section id="tab-faq" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentPurple bg-clip-text text-transparent">Perguntas Frequentes (FAQ)</h2>
+                <p class="text-slate-400">Tire suas dúvidas rapidamente sobre o serviço.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Preciso de antena ou cabos especiais?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Não! O Siqueira IPTV funciona 100% via internet (Wi-Fi ou cabo de rede), sem nenhuma necessidade de antenas ou fios externos.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Funciona no iPhone, Android e Smart TV?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Sim! Temos compatibilidade total com celulares e tablets Android e iOS (iPhone/iPad), além de Smart TVs (Samsung, LG, Roku, TCL) e TV Box.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Posso testar antes de assinar?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Com certeza! Oferecemos um período de teste gratuito para você conferir a qualidade, velocidade e estabilidade dos canais na sua própria casa.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Qual a velocidade de internet recomendada?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Recomendamos uma conexão de internet de pelo menos 15 Mbps para reproduzir conteúdos em alta definição (HD/FHD) sem engasgos.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Como faço para renovar meu plano?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        A renovação é rápida e segura através do nosso WhatsApp oficial, com várias formas de pagamento facilitadas.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: SUPORTE & CONTATO -->
+        <section id="tab-suporte" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-emerald-400 bg-clip-text text-transparent">Central de Atendimento Oficial</h2>
+                <p class="text-slate-400">Fale conosco a qualquer momento para dúvidas, testes ou suporte técnico.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- WhatsApp Card -->
+                <div class="p-8 rounded-3xl bg-cardBg border border-emerald-500/50 flex flex-col justify-between space-y-6 text-center shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl shadow-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Atendimento WhatsApp</h3>
+                        <p class="text-slate-300 text-sm">Nossa equipe está pronta para te atender rapidamente com todo suporte necessário.</p>
+                        <div class="text-lg font-extrabold text-emerald-400">+55 47 99958-2873</div>
+                    </div>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20atendimento%20imediato%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="w-full py-4 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>ABRIR WHATSAPP AGORA</span>
+                    </a>
+                </div>
+
+                <!-- Instagram Card -->
+                <div class="p-8 rounded-3xl bg-cardBg border border-purple-500/50 flex flex-col justify-between space-y-6 text-center shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-3xl shadow-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Siga no Instagram</h3>
+                        <p class="text-slate-300 text-sm">Acompanhe novidades, atualizações de filmes e tutoriais exclusivos.</p>
+                        <div class="text-lg font-extrabold text-purple-400">@siqueira._.x</div>
+                    </div>
+                    <a href="https://instagram.com/siqueira._.x" target="_blank" onclick="playSound()" class="w-full py-4 rounded-xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-instagram text-xl"></i>
+                        <span>SEGUIR @siqueira._.x</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chatbot / Assistente Virtual com IA Integrado (Flutuante no Canto Inferior Direito) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Botão para abrir o chat -->
+        <button onclick="toggleAiChat()" id="aiChatToggleBtn" class="w-14 h-14 rounded-full bg-gradient-to-tr from-accentBlue via-accentPurple to-accentPink text-white shadow-neon-purple flex items-center justify-center text-2xl hover:scale-105 transition-transform cursor-pointer relative">
+            <i class="fa-solid fa-robot"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-darkBg animate-pulse"></span>
+        </button>
+
+        <!-- Janela do Chat -->
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-cardBg border-2 border-accentBlue/60 rounded-3xl shadow-neon-blue flex flex-col overflow-hidden transition-all duration-300">
+            <!-- Cabeçalho do Chat -->
+            <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-blue-900 p-4 border-b border-cardBorder flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Assistente Siqueira IA</h4>
+                        <span class="text-xs text-emerald-400 flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> Online agora</span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo das Mensagens -->
+            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-200 flex flex-col">
+                <div class="flex items-start space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%]">
+                        Olá! Sou o assistente virtual do <strong>Siqueira IPTV</strong>. Como posso te ajudar hoje? (Dúvidas sobre planos, aparelhos compatíveis, testes grátis, etc.)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugestões Rápidas de Perguntas -->
+            <div class="px-3 py-2 bg-slate-900/60 border-t border-cardBorder flex flex-wrap gap-1.5 text-xs">
+                <button onclick="sendQuickPrompt('Quais são os planos e valores?')" class="bg-slate-800 hover:bg-slate-700 text-accentBlue px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💰 Planos</button>
+                <button onclick="sendQuickPrompt('Funciona em quais TVs e aparelhos?')" class="bg-slate-800 hover:bg-slate-700 text-accentPurple px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">📺 Dispositivos</button>
+                <button onclick="sendQuickPrompt('Como faço para pedir um teste grátis?')" class="bg-slate-800 hover:bg-slate-700 text-accentGold px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">⚡ Teste Grátis</button>
+                <button onclick="sendQuickPrompt('Como ser um revendedor?')" class="bg-slate-800 hover:bg-slate-700 text-accentPink px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💼 Revenda</button>
+            </div>
+
+            <!-- Input de Envio -->
+            <div class="p-3 bg-slate-900 border-t border-cardBorder flex items-center space-x-2">
+                <input type="text" id="aiChatInput" onkeypress="handleAiKeyPress(event)" placeholder="Digite sua dúvida aqui..." class="flex-grow bg-slate-800 border border-slate-700 text-white px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:border-accentBlue">
+                <button onclick="sendAiMessage()" class="bg-accentBlue text-slate-950 font-bold px-4 py-2.5 rounded-xl hover:bg-accentBlue/90 transition-all cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-cardBg border-t border-cardBorder mt-16 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-tv text-accentBlue text-xl"></i>
+                    <span class="font-extrabold text-white text-lg tracking-wide">SIQUEIRA IPTV</span>
+                </div>
+                <p class="text-xs text-slate-400">O melhor entretenimento em alta definição para sua casa e dispositivos.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Links Rápidos</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="playSound(); switchTab('planos')" class="hover:text-accentBlue transition-colors cursor-pointer">Planos & Preços</button></li>
+                    <li><button onclick="playSound(); switchTab('instalar')" class="hover:text-accentBlue transition-colors cursor-pointer">Como Instalar</button></li>
+                    <li><button onclick="playSound(); switchTab('faq')" class="hover:text-accentBlue transition-colors cursor-pointer">Dúvidas Frequentes</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Recursos & Parcerias</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="playSound(); switchTab('oqueres')" class="hover:text-accentPurple transition-colors cursor-pointer">O que é IPTV</button></li>
+                    <li><button onclick="playSound(); switchTab('parcerias')" class="hover:text-accentPink transition-colors cursor-pointer">Seja Revendedor Oficial</button></li>
+                    <li><button onclick="playSound(); switchTab('depoimentos')" class="hover:text-accentPurple transition-colors cursor-pointer">Avaliações de Clientes</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Atendimento Oficial</h4>
+                <div class="space-y-2 text-xs">
+                    <p><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> +55 47 99958-2873</p>
+                    <p><i class="fa-brands fa-instagram text-purple-400 mr-1"></i> @siqueira._.x</p>
+                </div>
+                <div class="pt-3">
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20atendimento%20imediato." target="_blank" onclick="playSound()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-xl text-xs transition-all shadow-md">
+                        Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-cardBorder py-4 text-center text-xs text-slate-500">
+            &copy; 2026 Siqueira IPTV. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade e IA -->
+    <script>
+        // Efeito Sonoro de Clique (Web Audio API)
+        let audioCtx = null;
+        function playSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+                
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        // Sintetizador harmônico que recria a ambiência relaxante estilo Current Joys
+        let isPlaying = false;
+        let synthInterval = null;
+
+        function toggleMusic() {
+            const btnStateText = document.getElementById('musicStateText');
+            const playIcon = document.getElementById('musicPlayIcon');
+            const btnContainer = document.getElementById('playMusicBtn');
+
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                if (isPlaying) {
+                    isPlaying = false;
+                    btnStateText.innerText = "Tocar Música";
+                    playIcon.className = "fa-solid fa-play";
+                    btnContainer.classList.remove('bg-accentPink/40', 'shadow-neon-pink');
+                    if (synthInterval) clearInterval(synthInterval);
+                } else {
+                    isPlaying = true;
+                    btnStateText.innerText = "Pausar Música";
+                    playIcon.className = "fa-solid fa-pause animate-pulse";
+                    btnContainer.classList.add('bg-accentPink/40', 'shadow-neon-pink');
+                    
+                    const melodyNotes = [220, 246.94, 261.63, 329.63, 392, 440, 523.25];
+                    let step = 0;
+
+                    synthInterval = setInterval(() => {
+                        if (!isPlaying) return;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(melodyNotes[step % melodyNotes.length], audioCtx.currentTime);
+
+                        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 1.5);
+                        step++;
+                    }, 850);
+                }
+            } catch(e) {}
+        }
+
+        // Fechar/Abrir Splash Screen
+        function enterApp() {
+            const splash = document.getElementById('splashScreen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 700);
+            switchTab('inicio');
+        }
+
+        // Navegação por Abas Corrigida
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                if (btn.getAttribute('data-target') === tabId) {
+                    btn.classList.add('text-accentBlue', 'font-bold');
+                } else {
+                    btn.classList.remove('text-accentBlue', 'font-bold');
+                }
+            });
+        }
+
+        // Menu Mobile Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Ação de Assinar Plano (WhatsApp)
+        function assinarPlano(plano, valor) {
+            const mensagem = encodeURIComponent(`Olá! Gostaria de assinar o plano *${plano}* (${valor}) do Siqueira IPTV. Como proceder para ativar?`);
+            window.open(`https://wa.me/5547999582873?text=${mensagem}`, '_blank');
+        }
+
+        // Ação de Indicar Amigo (WhatsApp)
+        function indicarAmigo() {
+            const mensagem = encodeURIComponent(`Olá! Quero participar do programa de indicações do Siqueira IPTV e ganhar vantagens.`);
+            window.open(`https://wa.me/5547999582873?text=${mensagem}`, '_blank');
+        }
+
+        // Accordion FAQ
+        function toggleFaq(button) {
+            const ans = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // --- SISTEMA DO CHATBOT DE IA INTELIGENTE ---
+        function toggleAiChat() {
+            playSound();
+            const win = document.getElementById('aiChatWindow');
+            win.classList.toggle('hidden');
+            if(!win.classList.contains('hidden')) {
+                document.getElementById('aiChatInput').focus();
+            }
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('aiChatInput').value = promptText;
+            sendAiMessage();
+        }
+
+        function handleAiKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendAiMessage();
+            }
+        }
+
+        function sendAiMessage() {
+            const input = document.getElementById('aiChatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            playSound();
+            appendUserMessage(message);
+            input.value = '';
+
+            // Mostrar indicador de "Digitando..."
+            showTypingIndicator();
+
+            // Processar resposta inteligente baseada nas regras de negócio do Siqueira IPTV
+            setTimeout(() => {
+                removeTypingIndicator();
+                const aiResponse = generateSmartAiResponse(message);
+                appendAiMessage(aiResponse);
+            }, 900);
+        }
+
+        function appendUserMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start justify-end space-x-2';
+            msgDiv.innerHTML = `
+                <div class="bg-accentBlue text-slate-950 font-medium p-3 rounded-2xl rounded-tr-none max-w-[85%]">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendAiMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start space-x-2';
+            msgDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%] space-y-2">
+                    <p>${text}</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Falei%20com%20a%20IA%20no%20site%20e%20gostaria%20de%20atendimento." target="_blank" class="inline-flex items-center text-xs text-emerald-400 font-bold hover:underline mt-1">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Falar com atendente humano
+                    </a>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('aiChatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'flex items-start space-x-2';
+            typingDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 text-slate-400 italic text-xs animate-pulse">
+                    Siqueira IA está digitando...
+                </div>
+            `;
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const ind = document.getElementById('typingIndicator');
+            if (ind) ind.remove();
+        }
+
+        function generateSmartAiResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('plano') || q.includes('valor') || q.includes('preço') || q.includes('mensalidade') || q.includes('custa') || q.includes('pagar')) {
+                return `Trabalhamos com excelentes opções:<br>
+                • <strong>1 Mês:</strong> R$ 30,00<br>
+                • <strong>Planos Trimestrais/Semestrais</strong> com descontos especiais<br>
+                • <strong>Super Plano VIP 8 Meses:</strong> Apenas R$ 200,00 (O mais vendido e econômico!).`;
+            } 
+            else if (q.includes('tv') || q.includes('aparelho') || q.includes('celular') || q.includes('funciona') || q.includes('iphone') || q.includes('android') || q.includes('samsung') || q.includes('lg')) {
+                return `Sim! O Siqueira IPTV é compatível com praticamente todos os dispositivos:<br>
+                📺 <strong>Smart TVs:</strong> Samsung, LG, TCL, Roku<br>
+                📱 <strong>Celulares/Tablets:</strong> Android e iOS (iPhone/iPad)<br>
+                📦 <strong>TV Box & Fire Stick Amazon</strong><br>
+                💻 <strong>Computadores e Notebooks</strong> sem precisar de antena ou cabos!`;
+            }
+            else if (q.includes('teste') || q.includes('grátis') || q.includes('experimentar')) {
+                return `Oferecemos teste gratuito! Clique no botão do WhatsApp no topo ou na aba de Suporte para solicitar o seu acesso imediato e testar na sua casa.`;
+            }
+            else if (q.includes('instalar') || q.includes('configurar') || q.includes('como usar')) {
+                return `A instalação é super rápida em 3 passos:<br>1. Fale conosco no WhatsApp.<br>2. Baixe o app indicado para sua TV ou celular.<br>3. Insira seu usuário e senha e comece a curtir!`;
+            }
+            else if (q.includes('revendedor') || q.includes('revenda') || q.includes('painel') || q.includes('parceria')) {
+                return `Seja um Revendedor Oficial! Oferecemos painel exclusivo para você gerenciar clientes, criar testes ilimitados e ter alta lucratividade com suporte dedicado.`;
+            }
+            else {
+                return `Entendi sua dúvida sobre o Siqueira IPTV! Para garantir um atendimento personalizado e imediato com liberação de acessos ou testes, nossa equipe via WhatsApp está pronta para te ajudar.`;
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siqueira IPTV | Entretenimento Premium</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#05070f',
+                        cardBg: '#0f172a',
+                        cardBorder: '#1e293b',
+                        accentBlue: '#00f2fe',
+                        accentGold: '#fbbf24',
+                        accentPurple: '#a855f7',
+                        accentPink: '#ec4899'
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 30px rgba(0, 242, 254, 0.4)',
+                        'neon-gold': '0 0 30px rgba(251, 191, 36, 0.4)',
+                        'neon-purple': '0 0 30px rgba(168, 85, 247, 0.4)',
+                        'neon-pink': '0 0 30px rgba(236, 72, 153, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070f;
+            color: #f8fafc;
+        }
+        @keyframes shineGlow {
+            0%, 100% { opacity: 0.7; text-shadow: 0 0 15px rgba(0, 242, 254, 0.6), 0 0 30px rgba(168, 85, 247, 0.4), 0 0 45px rgba(236, 72, 153, 0.3); }
+            50% { opacity: 1; text-shadow: 0 0 30px rgba(0, 242, 254, 1), 0 0 50px rgba(251, 191, 36, 0.8), 0 0 70px rgba(168, 85, 247, 0.7); }
+        }
+        .animate-shine {
+            animation: shineGlow 3.5s infinite ease-in-out;
+        }
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+        .animate-float {
+            animation: floatPulse 4.5s infinite ease-in-out;
+        }
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(0, 242, 254, 0.4); }
+            50% { border-color: rgba(168, 85, 247, 0.8); }
+        }
+        .animate-border {
+            animation: borderPulse 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-darkBg text-slate-100 selection:bg-accentPurple selection:text-white">
+
+    <!-- Player de Música Flutuante no Topo (Current Joys - Symphonia IX Vibe) -->
+    <div class="bg-gradient-to-r from-purple-900/60 via-slate-900 to-blue-900/60 border-b border-cardBorder py-2 px-4 text-xs text-slate-300 flex items-center justify-between z-50">
+        <div class="flex items-center space-x-2 truncate">
+            <span class="inline-block w-2 h-2 rounded-full bg-accentPink animate-ping"></span>
+            <span class="font-semibold text-accentPink">Trilha Sonora:</span>
+            <span class="truncate text-slate-200">Current Joys - Symphonia IX</span>
+        </div>
+        <div class="flex items-center space-x-3 shrink-0">
+            <button onclick="toggleMusic()" id="playMusicBtn" class="bg-accentPink/20 hover:bg-accentPink/40 text-accentPink border border-accentPink/50 px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 cursor-pointer">
+                <i id="musicPlayIcon" class="fa-solid fa-play"></i>
+                <span id="musicStateText">Tocar Música</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela Inicial / Splash -->
+    <div id="splashScreen" class="fixed inset-0 z-50 bg-[#05070f] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
+        <div class="text-center max-w-lg w-full bg-cardBg border-2 border-accentBlue/50 p-8 rounded-3xl shadow-neon-blue relative overflow-hidden animate-border">
+            <div class="absolute -top-32 -right-32 w-56 h-56 bg-accentBlue/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-32 -left-32 w-56 h-56 bg-accentPink/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="mb-6 inline-flex p-6 rounded-3xl bg-gradient-to-tr from-accentPurple via-accentBlue to-accentGold shadow-neon-purple animate-float">
+                <i class="fa-solid fa-tv text-5xl text-white"></i>
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-wider mb-3 bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent animate-shine">
+                SIQUEIRA IPTV
+            </h1>
+            <p class="text-slate-300 text-sm md:text-base mb-6">O melhor entretenimento em Ultra HD com servidores de altíssima velocidade e estabilidade garantida.</p>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-8 text-sm font-semibold text-slate-200">
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-brands fa-android text-green-400 mr-1"></i> Android</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-brands fa-apple text-slate-200 mr-1"></i> iOS / iPhone</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-solid fa-tv text-accentBlue mr-1"></i> Smart TV</span>
+                <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700"><i class="fa-solid fa-laptop text-accentGold mr-1"></i> PC</span>
+            </div>
+
+            <button onclick="playSound(); enterApp()" class="w-full py-4 px-8 rounded-xl font-extrabold text-base bg-gradient-to-r from-accentBlue via-accentPurple to-accentPink text-white hover:opacity-90 shadow-neon-purple transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                ACESSAR PLATAFORMA VIP <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Principal / Navbar -->
+    <header class="sticky top-0 z-40 bg-cardBg/95 backdrop-blur-md border-b border-cardBorder shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="playSound(); switchTab('inicio')">
+                <div class="p-2.5 rounded-xl bg-gradient-to-tr from-accentBlue via-accentPurple to-accentPink shadow-neon-blue">
+                    <i class="fa-solid fa-tv text-lg text-white"></i>
+                </div>
+                <span class="font-extrabold text-xl md:text-2xl tracking-wide bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent animate-shine">
+                    SIQUEIRA IPTV
+                </span>
+            </div>
+            <!-- Menu Desktop -->
+            <nav class="hidden xl:flex items-center space-x-4 text-sm font-semibold">
+                <button onclick="playSound(); switchTab('inicio')" class="nav-btn transition-all hover:text-accentBlue text-accentBlue font-bold cursor-pointer" data-target="inicio">Início</button>
+                <button onclick="playSound(); switchTab('oqueres')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="oqueres">O que é IPTV?</button>
+                <button onclick="playSound(); switchTab('planos')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="planos">Planos & Preços</button>
+                <button onclick="playSound(); switchTab('instalar')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="instalar">Como Instalar</button>
+                <button onclick="playSound(); switchTab('promocoes')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="promocoes">Promoções</button>
+                <button onclick="playSound(); switchTab('parcerias')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="parcerias">Parcerias & Revenda</button>
+                <button onclick="playSound(); switchTab('depoimentos')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="depoimentos">Avaliações Reais</button>
+                <button onclick="playSound(); switchTab('faq')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="faq">FAQ</button>
+                <button onclick="playSound(); switchTab('suporte')" class="nav-btn transition-all hover:text-accentBlue cursor-pointer" data-target="suporte">Contato</button>
+            </nav>
+            <!-- Ações Topo -->
+            <div class="flex items-center space-x-3">
+                <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20solicitar%20um%20teste%20gratuito%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="bg-gradient-to-r from-emerald-600 to-green-500 hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 shadow-lg transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden sm:inline">Teste Grátis</span>
+                </a>
+                <button onclick="playSound(); toggleMobileMenu()" class="xl:hidden text-slate-300 hover:text-white focus:outline-none p-2 cursor-pointer">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-cardBg border-t border-cardBorder px-4 pt-3 pb-5 space-y-2">
+            <button onclick="playSound(); switchTab('inicio'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Início</button>
+            <button onclick="playSound(); switchTab('oqueres'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">O que é IPTV?</button>
+            <button onclick="playSound(); switchTab('planos'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Planos & Preços</button>
+            <button onclick="playSound(); switchTab('instalar'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Como Instalar</button>
+            <button onclick="playSound(); switchTab('promocoes'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Promoções</button>
+            <button onclick="playSound(); switchTab('parcerias'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Parcerias & Revenda</button>
+            <button onclick="playSound(); switchTab('depoimentos'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Avaliações Reais</button>
+            <button onclick="playSound(); switchTab('faq'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Perguntas Frequentes</button>
+            <button onclick="playSound(); switchTab('suporte'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-800 text-sm font-medium">Suporte WhatsApp</button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full space-y-12">
+
+        <!-- ABA: INÍCIO -->
+        <section id="tab-inicio" class="tab-content space-y-12">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cardBg via-[#0b1222] to-[#18112c] border-2 border-accentBlue/30 p-8 md:p-14 shadow-neon-blue flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-accentBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-accentPurple/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-xl space-y-6 z-10 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-accentPurple/20 border border-accentPurple/50 text-accentBlue text-xs font-bold tracking-wider uppercase">
+                        <span class="w-2.5 h-2.5 rounded-full bg-accentBlue animate-ping"></span> Servidores Dedicados • Zero Travamentos
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                        Transforme sua TV em um <span class="bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Cinema Completo</span>
+                    </h1>
+                    <p class="text-slate-300 text-base md:text-lg">
+                        Milhares de canais ao vivo, filmes de bilheteria e séries atualizadas instantaneamente. Compatível com Smart TV, celular, computador e TV Box sem antena e sem fios!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2 justify-center md:justify-start">
+                        <button onclick="playSound(); switchTab('planos')" class="bg-gradient-to-r from-accentBlue via-accentPurple to-accentPink hover:opacity-90 text-white font-extrabold py-4 px-8 rounded-xl shadow-neon-purple transition-all transform hover:-translate-y-1 cursor-pointer">
+                            Ver Planos & Valores
+                        </button>
+                        <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20solicitar%20um%20teste%20gratuito%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="bg-transparent border-2 border-accentGold hover:bg-accentGold/10 text-accentGold font-bold py-4 px-8 rounded-xl transition-all flex items-center justify-center space-x-2 shadow-neon-gold">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Pedir Teste Grátis</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="z-10">
+                    <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center rounded-3xl bg-gradient-to-tr from-cardBg to-[#05070f] border-2 border-accentPurple/50 shadow-neon-purple animate-float">
+                        <div class="text-center space-y-4 p-6">
+                            <i class="fa-solid fa-satellite-dish text-7xl text-accentBlue animate-shine"></i>
+                            <div class="text-sm font-extrabold tracking-widest bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">SIQUEIRA IPTV VIP</div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/40">● 100% Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vantagens Chamativas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentBlue/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentBlue text-3xl"><i class="fa-solid fa-bolt-lightning"></i></div>
+                    <h3 class="font-bold text-lg">Ultra Estabilidade</h3>
+                    <p class="text-xs text-slate-400">Tecnologia anti-buffer para você assistir seus jogos e filmes sem interrupções irritantes.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentGold/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentGold text-3xl"><i class="fa-solid fa-clapperboard"></i></div>
+                    <h3 class="font-bold text-lg">Lançamentos Semanais</h3>
+                    <p class="text-xs text-slate-400">Filmes que acabaram de sair do cinema e novas temporadas de séries adicionadas toda semana.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-accentPurple/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-accentPurple text-3xl"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="font-bold text-lg">Suporte Humanizado</h3>
+                    <p class="text-xs text-slate-400">Atendimento rápido pelo WhatsApp para auxiliar em qualquer dúvida de configuração.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-emerald-500/50 transition-all space-y-3 shadow-lg">
+                    <div class="text-emerald-400 text-3xl"><i class="fa-solid fa-wallet"></i></div>
+                    <h3 class="font-bold text-lg">Preço Justo</h3>
+                    <p class="text-xs text-slate-400">Economize até 80% em comparação com operadoras de TV a cabo tradicionais.</p>
+                </div>
+            </div>
+
+            <!-- Aparelhos Compatíveis -->
+            <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder text-center space-y-6 shadow-xl">
+                <h3 class="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Compatível com todos os seus dispositivos</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-brands fa-android text-4xl text-green-500"></i>
+                        <span class="text-xs font-bold">Android TV / Box</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-brands fa-apple text-4xl text-slate-100"></i>
+                        <span class="text-xs font-bold">iPhone / iPad (iOS)</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-laptop text-4xl text-accentBlue"></i>
+                        <span class="text-xs font-bold">PC / Notebook</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-tv text-4xl text-accentPurple"></i>
+                        <span class="text-xs font-bold">Smart TV (Samsung/LG)</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#05070f] border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-fire text-4xl text-orange-500"></i>
+                        <span class="text-xs font-bold">Fire Stick Amazon</span>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-cardBg border border-cardBorder flex flex-col items-center justify-center space-y-2 hover:border-accentBlue transition-all">
+                        <i class="fa-solid fa-tablet-screen-button text-4xl text-pink-400"></i>
+                        <span class="text-xs font-bold">Tablets & Outros</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: O QUE É IPTV -->
+        <section id="tab-oqueres" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">O que é IPTV e por que vale a pena?</h2>
+                <p class="text-slate-400">Conheça a tecnologia de transmissão moderna que substitui antenas e cabos caros.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-wifi"></i></div>
+                    <h3 class="text-2xl font-bold">Tecnologia via Internet</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        IPTV (<em>Internet Protocol Television</em>) é a evolução da televisão. Em vez de utilizar antenas parabólicas ou cabos físicos limitados, todo o conteúdo de TV ao vivo, filmes e séries chega até o seu aparelho através da sua conexão de internet Wi-Fi ou cabo.
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Você tem liberdade absoluta: assista na TV da sala, continue no celular no intervalo do trabalho ou no tablet quando estiver viajando.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentPurple/20 text-accentPurple flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 class="text-2xl font-bold">Grade Completa de Conteúdo</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> + Milhares de canais abertos e fechados em HD e FHD</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Futebol nacional, internacional e campeonatos ao vivo</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Canais infantis, desenhos e educativos para os pequenos</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Videoteca On Demand com filmes e séries atualizados</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2 font-bold"></i> Guia eletrônico de programação (EPG)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PLANOS & PREÇOS -->
+        <section id="tab-planos" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">Nossos Planos & Preços</h2>
+                <p class="text-slate-400">Escolha a opção que melhor se adapta à sua necessidade com acesso total liberado.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                <!-- Plano 1 Mês -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentBlue shadow-xl">
+                    <div>
+                        <div class="text-accentBlue font-bold text-sm tracking-wider uppercase mb-2">Mensal</div>
+                        <h3 class="text-2xl font-bold mb-4">1 Mês</h3>
+                        <div class="text-4xl font-extrabold mb-6">R$ 30,00 <span class="text-sm font-normal text-slate-400">/mês</span></div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Acesso em PC, Celular e TV</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Filmes e séries atualizados</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Qualidade HD, FHD e 4K</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Suporte via WhatsApp</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('1 Mês', 'R$ 30,00')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentBlue text-slate-950 hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 2 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentPurple shadow-xl">
+                    <div>
+                        <div class="text-accentPurple font-bold text-sm tracking-wider uppercase mb-2">Econômico</div>
+                        <h3 class="text-2xl font-bold mb-4">2 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Compatível com todos aparelhos</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Desconto especial no período</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Até 2 telas simultâneas</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('2 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentPurple text-white hover:bg-accentPurple/90 transition-all shadow-neon-purple cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 3 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentBlue shadow-xl">
+                    <div>
+                        <div class="text-accentBlue font-bold text-sm tracking-wider uppercase mb-2">Trimestral</div>
+                        <h3 class="text-2xl font-bold mb-4">3 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Economia garantida</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Estabilidade premium</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentBlue mr-2"></i> Suporte prioritário</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('3 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentBlue text-slate-950 hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 5 Meses -->
+                <div class="rounded-3xl bg-cardBg border border-cardBorder p-8 flex flex-col justify-between transition-all hover:border-accentPurple shadow-xl">
+                    <div>
+                        <div class="text-accentPurple font-bold text-sm tracking-wider uppercase mb-2">Semestral</div>
+                        <h3 class="text-2xl font-bold mb-4">5 Meses</h3>
+                        <div class="text-3xl font-extrabold mb-6">Valor Promocional</div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Ótimo custo-benefício</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Renovação facilitada</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentPurple mr-2"></i> Acesso ilimitado</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('5 Meses', 'Promocional')" class="w-full py-3.5 px-4 rounded-xl font-bold bg-accentPurple text-white hover:bg-accentPurple/90 transition-all shadow-neon-purple cursor-pointer">
+                        ASSINAR AGORA
+                    </button>
+                </div>
+
+                <!-- Plano 8 Meses (Super Destaque Dourado) -->
+                <div class="rounded-3xl bg-gradient-to-b from-cardBg via-[#1a1608] to-[#261f0a] border-2 border-accentGold p-8 flex flex-col justify-between relative shadow-neon-gold lg:col-span-2">
+                    <div class="absolute -top-4 right-6 bg-accentGold text-slate-950 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-md uppercase tracking-wider animate-pulse">
+                        ⭐ Mais Vendido & Super Econômico
+                    </div>
+                    <div>
+                        <div class="text-accentGold font-bold text-sm tracking-wider uppercase mb-2">Anual / Estendido VIP</div>
+                        <h3 class="text-2xl font-bold mb-4">8 Meses</h3>
+                        <div class="text-4xl md:text-5xl font-extrabold text-accentGold mb-6">R$ 200,00 <span class="text-sm font-normal text-slate-300">/total</span></div>
+                        <p class="text-sm text-slate-300 mb-6">O melhor investimento para quem quer curtir em qualquer dispositivo sem se preocupar com renovações mensais e com o menor custo por mês!</p>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Máxima economia de tempo e dinheiro</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Acesso VIP em todos os aparelhos da casa</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-accentGold mr-2"></i> Suporte prioritário 24/7 via WhatsApp</li>
+                        </ul>
+                    </div>
+                    <button onclick="playSound(); assinarPlano('8 Meses', 'R$ 200,00')" class="w-full py-4 px-4 rounded-xl font-extrabold bg-gradient-to-r from-accentGold via-amber-400 to-yellow-500 text-slate-950 hover:opacity-90 transition-all shadow-neon-gold cursor-pointer">
+                        QUERO O PLANO VIP DE 8 MESES
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: COMO INSTALAR -->
+        <section id="tab-instalar" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentGold bg-clip-text text-transparent">Como Instalar no seu Aparelho</h2>
+                <p class="text-slate-400">Processo super simples e rápido em apenas 3 passos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-2xl font-extrabold">1</div>
+                    <h3 class="text-xl font-bold">Escolha e Fale Conosco</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Clique em qualquer botão de WhatsApp e solicite seus dados de acesso ou seu teste gratuito imediato.
+                    </p>
+                </div>
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentPurple/20 text-accentPurple flex items-center justify-center text-2xl font-extrabold">2</div>
+                    <h3 class="text-xl font-bold">Instale o Aplicativo</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Nossa equipe enviará o link do melhor app compatível com sua Smart TV (Samsung, LG, Roku), Android ou iPhone.
+                    </p>
+                </div>
+                <div class="p-8 rounded-3xl bg-cardBg border border-cardBorder space-y-4 shadow-lg">
+                    <div class="w-14 h-14 rounded-2xl bg-accentGold/20 text-accentGold flex items-center justify-center text-2xl font-extrabold">3</div>
+                    <h3 class="text-xl font-bold">Pronto para Curtir</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Basta colocar seu usuário e senha recebidos e aproveitar milhares de canais e filmes em alta definição.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center pt-4">
+                <a href="https://wa.me/5547999582873?text=Olá!%20Preciso%20de%20ajuda%20para%20instalar%20o%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all text-base">
+                    <i class="fa-brands fa-whatsapp text-xl mr-2"></i> Chamar Suporte de Instalação no WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- ABA: PROMOÇÕES -->
+        <section id="tab-promocoes" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentGold to-pink-500 bg-clip-text text-transparent">Promoções & Programa de Indicações</h2>
+                <p class="text-slate-400">Descubra como economizar ainda mais ou ganhar mensalidades grátis.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Promo 1 -->
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-cardBg to-indigo-950 border border-accentBlue space-y-6 shadow-neon-blue">
+                    <div class="inline-block p-4 rounded-2xl bg-accentBlue/20 text-accentBlue text-3xl"><i class="fa-solid fa-gift"></i></div>
+                    <h3 class="text-2xl font-bold">Super Pacote Promocional 8 Meses</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Aproveite nosso plano de longo prazo por apenas <strong class="text-accentGold">R$ 200,00</strong>. Garantia de preço fixo e entretenimento ilimitado sem surpresas no fim do mês.
+                    </p>
+                    <button onclick="playSound(); assinarPlano('8 Meses', 'R$ 200,00')" class="bg-accentBlue text-slate-950 font-bold py-3 px-6 rounded-xl hover:bg-accentBlue/90 transition-all shadow-neon-blue cursor-pointer">
+                        Garantir Promoção
+                    </button>
+                </div>
+
+                <!-- Promo 2 / Indicações -->
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-cardBg to-purple-950 border border-accentPurple space-y-6 shadow-neon-purple">
+                    <div class="inline-block p-4 rounded-2xl bg-accentPurple/20 text-accentPurple text-3xl"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3 class="text-2xl font-bold">Indique Amigos & Ganhe Descontos</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Indique amigos para o Siqueira IPTV: a cada amigo que assinar um plano, você ganha descontos especiais na sua renovação ou até meses totalmente gratuitos!
+                    </p>
+                    <button onclick="playSound(); indicarAmigo()" class="bg-accentPurple text-white font-bold py-3 px-6 rounded-xl hover:opacity-90 transition-all shadow-neon-purple cursor-pointer">
+                        Quero Indicar Amigos (WhatsApp)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PARCERIAS & REVENDA -->
+        <section id="tab-parcerias" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue via-accentPink to-accentGold bg-clip-text text-transparent">Parcerias & Revenda de Painel IPTV</h2>
+                <p class="text-slate-400">Quer ter seu próprio negócio e revender IPTV com lucro garantido? Nós te ajudamos!</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-8 md:p-12 rounded-3xl bg-cardBg border-2 border-accentPink/50 space-y-8 shadow-neon-pink">
+                <div class="text-center space-y-3">
+                    <div class="inline-block p-4 rounded-full bg-accentPink/20 text-accentPink text-4xl mb-2 animate-float">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold">Seja um Revendedor Oficial Siqueira IPTV</h3>
+                    <p class="text-slate-300 text-sm max-w-xl mx-auto">Tenha seu próprio painel de controle, crie testes ilimitados, ative clientes e lucre alto trabalhando com o melhor servidor do mercado.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentBlue text-2xl font-bold"><i class="fa-solid fa-chart-line"></i></div>
+                        <h4 class="font-bold text-base">Baixo Investimento</h4>
+                        <p class="text-xs text-slate-400">Comece com créditos acessíveis e tenha retorno rápido.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentPurple text-2xl font-bold"><i class="fa-solid fa-sliders"></i></div>
+                        <h4 class="font-bold text-base">Painel Exclusivo</h4>
+                        <p class="text-xs text-slate-400">Painel completo e intuitivo para gerenciar seus clientes 24h.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-[#05070f] border border-cardBorder space-y-2">
+                        <div class="text-accentGold text-2xl font-bold"><i class="fa-solid fa-headset"></i></div>
+                        <h4 class="font-bold text-base">Suporte ao Revendedor</h4>
+                        <p class="text-xs text-slate-400">Auxiliamos você em todas as etapas para alavancar suas vendas.</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20como%20ser%20revendedor%20ou%20parceiro%20do%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="inline-block bg-gradient-to-r from-accentPink to-accentPurple text-white font-extrabold py-4 px-10 rounded-xl hover:opacity-90 transition-all shadow-neon-pink text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-2"></i> QUERO SER UM REVENDEDOR OFICIAL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: AVALIAÇÕES REAIS (DEPOIMENTOS) -->
+        <section id="tab-depoimentos" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentPurple bg-clip-text text-transparent">O que Nossos Clientes Dizem</h2>
+                <p class="text-slate-400">Depoimentos 100% reais de pessoas que utilizam e aprovam o Siqueira IPTV diariamente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Melhor IPTV que já assinei até hoje! Roda liso na minha Smart TV e no celular sem travar nos jogos de futebol. O atendimento no WhatsApp é super rápido."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Carlos Eduardo M.</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Super fácil de configurar no meu iPhone e na TV da sala. A lista de filmes e séries é atualizada toda semana, minha família inteira adorou!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Juliana Siqueira</span>
+                        <span>Curitiba, PR</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Contratei o plano de 8 meses e valeu cada centavo. Suporte responde em minutos quando a gente tem dúvida na instalação. Recomendo de olhos fechados!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Marcos Vinicius R.</span>
+                        <span>Florianópolis, SC</span>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Qualidade de imagem impressionante em 4K. Testei antes de pagar e fiquei impressionado com a estabilidade nos canais de esporte."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Roberto Almeida</span>
+                        <span>Belo Horizonte, MG</span>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Preço justo e sem pegadinhas. Uso no meu celular Android e na TV Box sem nenhum travamento. Parabéns pelo serviço!"
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Fernanda Lima</span>
+                        <span>Porto Alegre, RS</span>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-cardBorder space-y-4 shadow-xl">
+                    <div class="flex items-center space-x-1 text-accentGold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic">
+                        "Sou revendedor parceiro há 4 meses e o painel é excelente, além do suporte estar sempre pronto para ajudar. Recomendo muito para quem quer lucrar."
+                    </p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-bold text-white">Lucas Gabriel N.</span>
+                        <span>Joinville, SC</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: PERGUNTAS FREQUENTES (FAQ) -->
+        <section id="tab-faq" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-accentPurple bg-clip-text text-transparent">Perguntas Frequentes (FAQ)</h2>
+                <p class="text-slate-400">Tire suas dúvidas rapidamente sobre o serviço.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Preciso de antena ou cabos especiais?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Não! O Siqueira IPTV funciona 100% via internet (Wi-Fi ou cabo de rede), sem nenhuma necessidade de antenas ou fios externos.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Funciona no iPhone, Android e Smart TV?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Sim! Temos compatibilidade total com celulares e tablets Android e iOS (iPhone/iPad), além de Smart TVs (Samsung, LG, Roku, TCL) e TV Box.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Posso testar antes de assinar?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Com certeza! Oferecemos um período de teste gratuito para você conferir a qualidade, velocidade e estabilidade dos canais na sua própria casa.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Qual a velocidade de internet recomendada?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        Recomendamos uma conexão de internet de pelo menos 15 Mbps para reproduzir conteúdos em alta definição (HD/FHD) sem engasgos.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cardBg border border-cardBorder overflow-hidden shadow-lg">
+                    <button onclick="playSound(); toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center focus:outline-none cursor-pointer">
+                        <span>Como faço para renovar meu plano?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-sm text-slate-300 border-t border-cardBorder pt-4">
+                        A renovação é rápida e segura através do nosso WhatsApp oficial, com várias formas de pagamento facilitadas.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: SUPORTE & CONTATO -->
+        <section id="tab-suporte" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-accentBlue to-emerald-400 bg-clip-text text-transparent">Central de Atendimento Oficial</h2>
+                <p class="text-slate-400">Fale conosco a qualquer momento para dúvidas, testes ou suporte técnico.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- WhatsApp Card -->
+                <div class="p-8 rounded-3xl bg-cardBg border border-emerald-500/50 flex flex-col justify-between space-y-6 text-center shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl shadow-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Atendimento WhatsApp</h3>
+                        <p class="text-slate-300 text-sm">Nossa equipe está pronta para te atender rapidamente com todo suporte necessário.</p>
+                        <div class="text-lg font-extrabold text-emerald-400">+55 47 99958-2873</div>
+                    </div>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20atendimento%20imediato%20no%20Siqueira%20IPTV." target="_blank" onclick="playSound()" class="w-full py-4 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>ABRIR WHATSAPP AGORA</span>
+                    </a>
+                </div>
+
+                <!-- Instagram Card -->
+                <div class="p-8 rounded-3xl bg-cardBg border border-purple-500/50 flex flex-col justify-between space-y-6 text-center shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-3xl shadow-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Siga no Instagram</h3>
+                        <p class="text-slate-300 text-sm">Acompanhe novidades, atualizações de filmes e tutoriais exclusivos.</p>
+                        <div class="text-lg font-extrabold text-purple-400">@siqueira._.x</div>
+                    </div>
+                    <a href="https://instagram.com/siqueira._.x" target="_blank" onclick="playSound()" class="w-full py-4 rounded-xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-instagram text-xl"></i>
+                        <span>SEGUIR @siqueira._.x</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chatbot / Assistente Virtual com IA Integrado (Flutuante no Canto Inferior Direito) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Botão para abrir o chat -->
+        <button onclick="toggleAiChat()" id="aiChatToggleBtn" class="w-14 h-14 rounded-full bg-gradient-to-tr from-accentBlue via-accentPurple to-accentPink text-white shadow-neon-purple flex items-center justify-center text-2xl hover:scale-105 transition-transform cursor-pointer relative">
+            <i class="fa-solid fa-robot"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-darkBg animate-pulse"></span>
+        </button>
+
+        <!-- Janela do Chat -->
+        <div id="aiChatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-cardBg border-2 border-accentBlue/60 rounded-3xl shadow-neon-blue flex flex-col overflow-hidden transition-all duration-300">
+            <!-- Cabeçalho do Chat -->
+            <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-blue-900 p-4 border-b border-cardBorder flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-accentBlue/20 text-accentBlue flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Assistente Siqueira IA</h4>
+                        <span class="text-xs text-emerald-400 flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> Online agora</span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo das Mensagens -->
+            <div id="aiChatMessages" class="p-4 h-80 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-200 flex flex-col">
+                <div class="flex items-start space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%]">
+                        Olá! Sou o assistente virtual do <strong>Siqueira IPTV</strong>. Como posso te ajudar hoje? (Dúvidas sobre planos, aparelhos compatíveis, testes grátis, etc.)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugestões Rápidas de Perguntas -->
+            <div class="px-3 py-2 bg-slate-900/60 border-t border-cardBorder flex flex-wrap gap-1.5 text-xs">
+                <button onclick="sendQuickPrompt('Quais são os planos e valores?')" class="bg-slate-800 hover:bg-slate-700 text-accentBlue px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💰 Planos</button>
+                <button onclick="sendQuickPrompt('Funciona em quais TVs e aparelhos?')" class="bg-slate-800 hover:bg-slate-700 text-accentPurple px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">📺 Dispositivos</button>
+                <button onclick="sendQuickPrompt('Como faço para pedir um teste grátis?')" class="bg-slate-800 hover:bg-slate-700 text-accentGold px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">⚡ Teste Grátis</button>
+                <button onclick="sendQuickPrompt('Como ser um revendedor?')" class="bg-slate-800 hover:bg-slate-700 text-accentPink px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">💼 Revenda</button>
+            </div>
+
+            <!-- Input de Envio -->
+            <div class="p-3 bg-slate-900 border-t border-cardBorder flex items-center space-x-2">
+                <input type="text" id="aiChatInput" onkeypress="handleAiKeyPress(event)" placeholder="Digite sua dúvida aqui..." class="flex-grow bg-slate-800 border border-slate-700 text-white px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:border-accentBlue">
+                <button onclick="sendAiMessage()" class="bg-accentBlue text-slate-950 font-bold px-4 py-2.5 rounded-xl hover:bg-accentBlue/90 transition-all cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-cardBg border-t border-cardBorder mt-16 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-tv text-accentBlue text-xl"></i>
+                    <span class="font-extrabold text-white text-lg tracking-wide">SIQUEIRA IPTV</span>
+                </div>
+                <p class="text-xs text-slate-400">O melhor entretenimento em alta definição para sua casa e dispositivos.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Links Rápidos</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="playSound(); switchTab('planos')" class="hover:text-accentBlue transition-colors cursor-pointer">Planos & Preços</button></li>
+                    <li><button onclick="playSound(); switchTab('instalar')" class="hover:text-accentBlue transition-colors cursor-pointer">Como Instalar</button></li>
+                    <li><button onclick="playSound(); switchTab('faq')" class="hover:text-accentBlue transition-colors cursor-pointer">Dúvidas Frequentes</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Recursos & Parcerias</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="playSound(); switchTab('oqueres')" class="hover:text-accentPurple transition-colors cursor-pointer">O que é IPTV</button></li>
+                    <li><button onclick="playSound(); switchTab('parcerias')" class="hover:text-accentPink transition-colors cursor-pointer">Seja Revendedor Oficial</button></li>
+                    <li><button onclick="playSound(); switchTab('depoimentos')" class="hover:text-accentPurple transition-colors cursor-pointer">Avaliações de Clientes</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Atendimento Oficial</h4>
+                <div class="space-y-2 text-xs">
+                    <p><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> +55 47 99958-2873</p>
+                    <p><i class="fa-brands fa-instagram text-purple-400 mr-1"></i> @siqueira._.x</p>
+                </div>
+                <div class="pt-3">
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Gostaria%20de%20atendimento%20imediato." target="_blank" onclick="playSound()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-xl text-xs transition-all shadow-md">
+                        Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-cardBorder py-4 text-center text-xs text-slate-500">
+            &copy; 2026 Siqueira IPTV. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade e IA -->
+    <script>
+        // Efeito Sonoro de Clique (Web Audio API)
+        let audioCtx = null;
+        function playSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+                
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        // Sintetizador harmônico que recria a ambiência relaxante estilo Current Joys
+        let isPlaying = false;
+        let synthInterval = null;
+
+        function toggleMusic() {
+            const btnStateText = document.getElementById('musicStateText');
+            const playIcon = document.getElementById('musicPlayIcon');
+            const btnContainer = document.getElementById('playMusicBtn');
+
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                if (isPlaying) {
+                    isPlaying = false;
+                    btnStateText.innerText = "Tocar Música";
+                    playIcon.className = "fa-solid fa-play";
+                    btnContainer.classList.remove('bg-accentPink/40', 'shadow-neon-pink');
+                    if (synthInterval) clearInterval(synthInterval);
+                } else {
+                    isPlaying = true;
+                    btnStateText.innerText = "Pausar Música";
+                    playIcon.className = "fa-solid fa-pause animate-pulse";
+                    btnContainer.classList.add('bg-accentPink/40', 'shadow-neon-pink');
+                    
+                    const melodyNotes = [220, 246.94, 261.63, 329.63, 392, 440, 523.25];
+                    let step = 0;
+
+                    synthInterval = setInterval(() => {
+                        if (!isPlaying) return;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(melodyNotes[step % melodyNotes.length], audioCtx.currentTime);
+
+                        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 1.5);
+                        step++;
+                    }, 850);
+                }
+            } catch(e) {}
+        }
+
+        // Fechar/Abrir Splash Screen
+        function enterApp() {
+            const splash = document.getElementById('splashScreen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 700);
+            switchTab('inicio');
+        }
+
+        // Navegação por Abas Corrigida
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            const targetTab = document.getElementById('tab-' + tabId);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                if (btn.getAttribute('data-target') === tabId) {
+                    btn.classList.add('text-accentBlue', 'font-bold');
+                } else {
+                    btn.classList.remove('text-accentBlue', 'font-bold');
+                }
+            });
+        }
+
+        // Menu Mobile Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Ação de Assinar Plano (WhatsApp)
+        function assinarPlano(plano, valor) {
+            const mensagem = encodeURIComponent(`Olá! Gostaria de assinar o plano *${plano}* (${valor}) do Siqueira IPTV. Como proceder para ativar?`);
+            window.open(`https://wa.me/5547999582873?text=${mensagem}`, '_blank');
+        }
+
+        // Ação de Indicar Amigo (WhatsApp)
+        function indicarAmigo() {
+            const mensagem = encodeURIComponent(`Olá! Quero participar do programa de indicações do Siqueira IPTV e ganhar vantagens.`);
+            window.open(`https://wa.me/5547999582873?text=${mensagem}`, '_blank');
+        }
+
+        // Accordion FAQ
+        function toggleFaq(button) {
+            const ans = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // --- SISTEMA DO CHATBOT DE IA INTELIGENTE ---
+        function toggleAiChat() {
+            playSound();
+            const win = document.getElementById('aiChatWindow');
+            win.classList.toggle('hidden');
+            if(!win.classList.contains('hidden')) {
+                document.getElementById('aiChatInput').focus();
+            }
+        }
+
+        function sendQuickPrompt(promptText) {
+            document.getElementById('aiChatInput').value = promptText;
+            sendAiMessage();
+        }
+
+        function handleAiKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendAiMessage();
+            }
+        }
+
+        function sendAiMessage() {
+            const input = document.getElementById('aiChatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            playSound();
+            appendUserMessage(message);
+            input.value = '';
+
+            // Mostrar indicador de "Digitando..."
+            showTypingIndicator();
+
+            // Processar resposta inteligente baseada nas regras de negócio do Siqueira IPTV
+            setTimeout(() => {
+                removeTypingIndicator();
+                const aiResponse = generateSmartAiResponse(message);
+                appendAiMessage(aiResponse);
+            }, 900);
+        }
+
+        function appendUserMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start justify-end space-x-2';
+            msgDiv.innerHTML = `
+                <div class="bg-accentBlue text-slate-950 font-medium p-3 rounded-2xl rounded-tr-none max-w-[85%]">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendAiMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex items-start space-x-2';
+            msgDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 max-w-[85%] space-y-2">
+                    <p>${text}</p>
+                    <a href="https://wa.me/5547999582873?text=Olá!%20Falei%20com%20a%20IA%20no%20site%20e%20gostaria%20de%20atendimento." target="_blank" class="inline-flex items-center text-xs text-emerald-400 font-bold hover:underline mt-1">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Falar com atendente humano
+                    </a>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('aiChatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'flex items-start space-x-2';
+            typingDiv.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-accentBlue/20 text-accentBlue flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div class="bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-slate-700 text-slate-400 italic text-xs animate-pulse">
+                    Siqueira IA está digitando...
+                </div>
+            `;
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const ind = document.getElementById('typingIndicator');
+            if (ind) ind.remove();
+        }
+
+        function generateSmartAiResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('plano') || q.includes('valor') || q.includes('preço') || q.includes('mensalidade') || q.includes('custa') || q.includes('pagar')) {
+                return `Trabalhamos com excelentes opções:<br>
+                • <strong>1 Mês:</strong> R$ 30,00<br>
+                • <strong>Planos Trimestrais/Semestrais</strong> com descontos especiais<br>
+                • <strong>Super Plano VIP 8 Meses:</strong> Apenas R$ 200,00 (O mais vendido e econômico!).`;
+            } 
+            else if (q.includes('tv') || q.includes('aparelho') || q.includes('celular') || q.includes('funciona') || q.includes('iphone') || q.includes('android') || q.includes('samsung') || q.includes('lg')) {
+                return `Sim! O Siqueira IPTV é compatível com praticamente todos os dispositivos:<br>
+                📺 <strong>Smart TVs:</strong> Samsung, LG, TCL, Roku<br>
+                📱 <strong>Celulares/Tablets:</strong> Android e iOS (iPhone/iPad)<br>
+                📦 <strong>TV Box & Fire Stick Amazon</strong><br>
+                💻 <strong>Computadores e Notebooks</strong> sem precisar de antena ou cabos!`;
+            }
+            else if (q.includes('teste') || q.includes('grátis') || q.includes('experimentar')) {
+                return `Oferecemos teste gratuito! Clique no botão do WhatsApp no topo ou na aba de Suporte para solicitar o seu acesso imediato e testar na sua casa.`;
+            }
+            else if (q.includes('instalar') || q.includes('configurar') || q.includes('como usar')) {
+                return `A instalação é super rápida em 3 passos:<br>1. Fale conosco no WhatsApp.<br>2. Baixe o app indicado para sua TV ou celular.<br>3. Insira seu usuário e senha e comece a curtir!`;
+            }
+            else if (q.includes('revendedor') || q.includes('revenda') || q.includes('painel') || q.includes('parceria')) {
+                return `Seja um Revendedor Oficial! Oferecemos painel exclusivo para você gerenciar clientes, criar testes ilimitados e ter alta lucratividade com suporte dedicado.`;
+            }
+            else {
+                return `Entendi sua dúvida sobre o Siqueira IPTV! Para garantir um atendimento personalizado e imediato com liberação de acessos ou testes, nossa equipe via WhatsApp está pronta para te ajudar.`;
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>
